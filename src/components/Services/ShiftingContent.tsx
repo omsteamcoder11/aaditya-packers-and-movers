@@ -1,0 +1,214 @@
+'use client'
+
+import { motion } from 'framer-motion'
+import Image from 'next/image'
+import Link from 'next/link'
+import { ChevronRight, CheckCircle2, Package, Truck, Home, ArrowUpDown } from 'lucide-react'
+
+const features = [
+  'Complete home and office relocation solutions',
+  'Furniture disassembly and reassembly at new location',
+  'Handles both local and long-distance shifting',
+  'Dedicated team assigned for each shifting project',
+  'Minimal disruption to your daily routine',
+  'Commercial and industrial shifting available',
+]
+
+const otherServices = [
+  { icon: <Package size={18} />, title: 'Packing & Unpacking', href: '/services/packing' },
+  { icon: <ArrowUpDown size={18} />, title: 'Loading & Unloading', href: '/services/loading' },
+  { icon: <Truck size={18} />, title: 'Transportation', href: '/services/transportation' },
+]
+
+export default function ShiftingContent() {
+  return (
+    <section className="py-16 bg-gray-50">
+      <div className="max-w-7xl mx-auto px-4">
+        <div className="grid lg:grid-cols-3 gap-10 items-start">
+
+          {/* Left - Main Content */}
+          <div className="lg:col-span-2 flex flex-col gap-8">
+
+            {/* Image Grid */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="grid grid-cols-2 gap-4"
+            >
+              <div className="relative h-[220px] md:h-[280px] overflow-hidden shadow-lg">
+                <Image
+                  src="/images/shifiting3.webp"
+                  alt="Household Shifting"
+                  fill
+                  className="object-cover hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+              <div className="relative h-[220px] md:h-[280px] overflow-hidden shadow-lg">
+                <Image
+                  src="/images/shifiting4.webp"
+                  alt="Office Shifting"
+                  fill
+                  className="object-cover hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+            </motion.div>
+
+            {/* Title & Description */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+            >
+              <h2 className="text-3xl md:text-4xl font-extrabold text-[#1a1a6e] mb-4">
+                Household & Office <span className="text-[#cc0000]">Shifting</span>
+              </h2>
+              <p className="text-gray-600 text-base leading-relaxed mb-3">
+                At Aaditya Packers & Movers, we provide complete relocation solutions
+                for homes, offices and commercial spaces. Our dedicated team handles
+                every aspect of your move from start to finish with zero hassle.
+              </p>
+              <p className="text-gray-600 text-base leading-relaxed">
+                Whether you are moving locally within the city or relocating
+                across states, our experienced team ensures your belongings
+                are shifted safely, efficiently and on time.
+              </p>
+            </motion.div>
+
+            {/* Features Grid */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="grid sm:grid-cols-2 gap-3"
+            >
+              {features.map((feature, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, x: -15 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.07 }}
+                  className="flex items-start gap-3 bg-white p-4 border border-gray-100 hover:border-[#cc0000]/30 hover:shadow-md transition-all duration-300 group"
+                >
+                  <CheckCircle2 size={20} className="text-[#cc0000] mt-0.5 shrink-0 group-hover:scale-110 transition-transform" />
+                  <p className="text-gray-700 text-sm font-medium">{feature}</p>
+                </motion.div>
+              ))}
+            </motion.div>
+
+            {/* CTA Banner */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="bg-[#1a1a6e] p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl"
+            >
+              <div>
+                <p className="text-white font-extrabold text-xl">Planning to Shift?</p>
+                <p className="text-white/70 text-sm mt-1">Get a free quote from our shifting experts today.</p>
+              </div>
+              <Link
+                href="/contact#quote-form"
+                className="flex items-center gap-2 bg-[#cc0000] hover:bg-[#aa0000] text-white font-bold px-6 py-3 transition-all duration-300 hover:scale-105 shadow-lg whitespace-nowrap"
+              >
+                Get Free Quote
+                <ChevronRight size={18} />
+              </Link>
+            </motion.div>
+
+          </div>
+
+          {/* Right - Sidebar */}
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="flex flex-col gap-6"
+          >
+
+            {/* Our Services Sidebar */}
+            <div className="bg-white overflow-hidden shadow-lg border border-gray-100">
+              <div className="bg-[#1a1a6e] px-5 py-4">
+                <p className="text-white font-extrabold text-lg flex items-center gap-2">
+                  <Home size={18} />
+                  Our Services
+                </p>
+              </div>
+              <div className="p-2">
+                <div className="flex items-center justify-between px-4 py-3 bg-[#cc0000] mb-1">
+                  <span className="text-white font-bold text-sm">Household & Office Shifting</span>
+                  <ChevronRight size={16} className="text-white" />
+                </div>
+                {otherServices.map((service, i) => (
+                  <motion.div
+                    key={i}
+                    initial={{ opacity: 0, x: 10 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: i * 0.08 }}
+                  >
+                    <Link
+                      href={service.href}
+                      className="flex items-center justify-between px-4 py-3 hover:bg-red-50 hover:text-[#cc0000] text-[#1a1a6e] font-semibold text-sm transition-all duration-200 group mb-1"
+                    >
+                      <span className="flex items-center gap-2">
+                        <span className="text-[#cc0000]">{service.icon}</span>
+                        {service.title}
+                      </span>
+                      <ChevronRight size={16} className="opacity-0 group-hover:opacity-100 transition-opacity text-[#cc0000]" />
+                    </Link>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+
+            {/* Contact Info Card */}
+            <div className="bg-[#cc0000] p-6 shadow-xl text-white">
+              <p className="font-extrabold text-xl mb-1">Need Help?</p>
+              <p className="text-white/80 text-sm mb-4">Call us anytime — we are available 24x7</p>
+              <div className="flex flex-col gap-2">
+                {['85319 91999', '85310 91999', '95000 36812'].map((num, i) => (
+                  
+                <a    key={i}
+                    href={`tel:${num.replace(/\s/g, '')}`}
+                    className="flex items-center gap-2 bg-white/20 hover:bg-white/30 px-4 py-2.5 font-bold text-sm transition-all duration-200"
+                  >
+                    📞 {num}
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            {/* Image */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="relative h-[200px] overflow-hidden shadow-lg"
+            >
+              <Image
+                src="/images/shifiting5.webp"
+                alt="Shifting Service"
+                fill
+                className="object-cover hover:scale-105 transition-transform duration-500"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#1a1a6e]/80 to-transparent" />
+              <div className="absolute bottom-4 left-4">
+                <p className="text-white font-extrabold text-lg">End-to-End</p>
+                <p className="text-white/80 text-xs">Complete Shifting Solution</p>
+              </div>
+            </motion.div>
+
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  )
+}

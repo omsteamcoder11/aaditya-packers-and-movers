@@ -204,7 +204,7 @@ export default function BranchesGrid() {
               Call our main line and we'll direct you to the nearest branch.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              {["85319 91999", "85310 91999", "95000 36812"].map((num) => (
+              {["8248526556", "9787623468", "9176360162"].map((num) => (
                 <motion.a
                   key={num}
                   href={`tel:${num.replace(/\s/g, "")}`}

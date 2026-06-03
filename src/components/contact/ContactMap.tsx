@@ -100,7 +100,7 @@ export default function ContactMap() {
                   </h3>
                 </div>
                 <div className="flex flex-col gap-2">
-                  {["85319 91999", "85310 91999", "95000 36812"].map((num) => (
+                  {["8248526556", "9787623468", "9176360162"].map((num) => (
                     
                    <a   key={num}
                       href={`tel:${num.replace(/\s/g, "")}`}
@@ -158,7 +158,7 @@ export default function ContactMap() {
             Get a free quote in minutes — our team is ready 24x7!
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            {["85319 91999", "85310 91999", "95000 36812"].map((num) => (
+            {["8248526556", "9787623468", "9176360162"].map((num) => (
               <motion.a
                 key={num}
                 href={`tel:${num.replace(/\s/g, "")}`}

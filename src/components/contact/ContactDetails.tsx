@@ -7,7 +7,7 @@ const contactCards = [
   {
     icon: Phone,
     title: "Call Us",
-    lines: ["85319 91999", "85310 91999", "95000 36812"],
+    lines: ["8248526556", "9787623468", "9176360162"],
     action: "tel:8531991999",
     actionLabel: "Call Now",
     bg: "#1a237e",
@@ -160,9 +160,9 @@ export default function ContactDetails() {
 
             <div className="flex flex-col sm:flex-row gap-3 shrink-0">
               {[
-                { label: "85319 91999", number: "918531991999" },
-                { label: "85310 91999", number: "918531091999" },
-                { label: "95000 36812", number: "919500036812" },
+                { label: "8248526556", number: "8248526556" },
+                { label: "9787623468", number: "9787623468" },
+                { label: "9176360162", number: "9176360162" },
               ].map((wa) => (
                 <motion.a
                   key={wa.number}

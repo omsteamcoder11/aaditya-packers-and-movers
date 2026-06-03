@@ -180,7 +180,7 @@ export default function ProprietorProfile() {
                 <div className="w-7 h-7 bg-[#CC0000]/10 flex items-center justify-center rounded-sm shrink-0">
                   <Phone size={13} className="text-[#CC0000]" />
                 </div>
-                <span>85319 91999 | 85310 91999 | 95000 36812</span>
+                <span>8248526556| 9787623468 | 9176360162</span>
               </a>
               
              <a  href="mailto:viknesh.682@gmail.com"

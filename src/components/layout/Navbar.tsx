@@ -86,7 +86,7 @@ export default function Navbar() {
       >
         <div className="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
           <div className="flex items-center gap-3 md:gap-5 flex-wrap">
-            {['8531991999', '8531091999', '9500036812'].map((num) => (
+            {['8248526556', '9787623468', '9176360162'].map((num) => (
               
             <a    key={num}
                 href={`tel:${num}`}

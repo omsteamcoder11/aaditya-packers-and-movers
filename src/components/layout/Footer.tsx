@@ -28,7 +28,7 @@ const branches = [
   { name: 'Koyambedu', phone: '95000 36812' },
 ]
 
-const phones = ['85319 91999', '85310 91999', '95000 36812']
+const phones = ['8248526556', '9787623468', '9176360162']
 
 function FbIcon() {
   return (

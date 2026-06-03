@@ -173,7 +173,7 @@ export default function ShiftingContent() {
               <p className="font-extrabold text-xl mb-1">Need Help?</p>
               <p className="text-white/80 text-sm mb-4">Call us anytime — we are available 24x7</p>
               <div className="flex flex-col gap-2">
-                {['85319 91999', '85310 91999', '95000 36812'].map((num, i) => (
+                {['8248526556', '9787623468', '9176360162'].map((num, i) => (
                   
                 <a    key={i}
                     href={`tel:${num.replace(/\s/g, '')}`}

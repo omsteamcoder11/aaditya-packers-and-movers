@@ -83,11 +83,12 @@ export default function AboutSection() {
               {/* Photo */}
               <div className="relative w-72 h-[360px] md:w-80 md:h-[420px] overflow-hidden">
                 <Image
-                  src="/images/client.webp"
-                  alt="Mr. Vignesh - Proprietor"
-                  fill
-                  className="object-cover object-top"
-                />
+  src="/images/client.webp"
+  alt="Mr. Vignesh - Proprietor"
+  fill
+  className="object-cover object-top"
+  sizes="(max-width: 768px) 288px, 320px"
+/>
               </div>
 
               {/* Name Badge */}

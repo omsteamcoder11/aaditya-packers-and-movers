@@ -4,10 +4,11 @@ import { useState, useEffect, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Link from 'next/link'
 import { ChevronLeft, ChevronRight, Phone } from 'lucide-react'
+import Image from 'next/image'
 
 const slides = [
   {
-    image: '/images/hero1.jpg',
+    image: '/images/hero1.webp',
     tag: 'Safe Transportation',
     heading1: 'Reliable',
     heading2: 'Transportation',
@@ -15,7 +16,7 @@ const slides = [
     sub: 'Timely & secure delivery across Tamilnadu, Kerala, Karnataka & Andhra.',
   },
   {
-    image: '/images/hero2.jpg',
+    image: '/images/hero2.webp',
     tag: 'We Are Professionals',
     heading1: 'We Make',
     heading2: 'Moving',
@@ -23,7 +24,7 @@ const slides = [
     sub: 'Trusted by 1000+ families for safe and hassle-free relocation.',
   },
   {
-    image: '/images/hero3.jpg',
+    image: '/images/hero3.webp',
     tag: 'Professional Packing',
     heading1: 'Professional',
     heading2: 'Packing',
@@ -67,22 +68,25 @@ export default function HeroSection() {
       <div className="relative w-full min-h-[100svh] overflow-hidden">
 
         {/* Background Images */}
-        <AnimatePresence initial={false}>
-          <motion.div
-            key={slide.image}
-            initial={{ opacity: 0, scale: 1.05 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 1.4, ease: 'easeInOut' }}
-            className="absolute inset-0"
-            style={{
-              backgroundImage: `url('${slide.image}')`,
-              backgroundSize: 'cover',
-              backgroundPosition: 'center',
-              backgroundRepeat: 'no-repeat',
-            }}
-          />
-        </AnimatePresence>
+<AnimatePresence initial={false}>
+  <motion.div
+    key={slide.image}
+    initial={{ opacity: 0, scale: 1.05 }}
+    animate={{ opacity: 1, scale: 1 }}
+    exit={{ opacity: 0 }}
+    transition={{ duration: 1.4, ease: 'easeInOut' }}
+    className="absolute inset-0"
+  >
+    <Image
+      src={slide.image}
+      alt={slide.tag}
+      fill
+      className="object-cover object-center z-0"
+      priority={slide.image === '/images/hero1.webp'}
+      sizes="100vw"
+    />
+  </motion.div>
+</AnimatePresence>
 
         {/* Strong gradient overlay — text won't disturb bg */}
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-black/20" />

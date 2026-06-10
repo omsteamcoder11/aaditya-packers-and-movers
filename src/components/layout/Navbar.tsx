@@ -132,13 +132,14 @@ export default function Navbar() {
               whileTap={{ scale: 0.95 }}
               className="relative w-12 h-12 md:w-14 md:h-14 flex-shrink-0"
             >
-              <Image
-                src="/images/logo.webp"
-                alt="Aaditya Packers and Movers Logo"
-                fill
-                className="object-contain"
-                priority
-              />
+             <Image
+  src="/images/logo.webp"
+  alt="Aaditya Packers and Movers Logo"
+  fill
+  className="object-contain"
+  priority
+  sizes="56px"
+/>
             </motion.div>
             <div className="leading-tight">
               <p className="text-[#CC0000] font-extrabold text-base md:text-lg leading-tight tracking-wide">

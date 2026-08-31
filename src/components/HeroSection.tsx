@@ -5,10 +5,9 @@ import { motion, AnimatePresence } from 'framer-motion'
 import Link from 'next/link'
 import Image from 'next/image'
 import { ChevronLeft, ChevronRight, Phone } from 'lucide-react'
-
 const slides = [
   {
-    image: '/images/hero1.jpg',
+    image: '/images/hero1.webp',
     tag: 'Safe Transportation',
     heading1: 'Reliable',
     heading2: 'Transportation',
@@ -16,7 +15,7 @@ const slides = [
     sub: 'Timely & secure delivery across Tamilnadu, Kerala, Karnataka & Andhra.',
   },
   {
-    image: '/images/hero2.jpg',
+    image: '/images/hero2.webp',
     tag: 'We Are Professionals',
     heading1: 'We Make',
     heading2: 'Moving',
@@ -24,7 +23,7 @@ const slides = [
     sub: 'Trusted by 1000+ families for safe and hassle-free relocation.',
   },
   {
-    image: '/images/hero3.jpg',
+    image: '/images/hero3.webp',
     tag: 'Professional Packing',
     heading1: 'Professional',
     heading2: 'Packing',
@@ -32,7 +31,6 @@ const slides = [
     sub: 'High-quality packing materials to ensure safe transportation.',
   },
 ]
-
 const trustBadges = [
   '✔ Safe & Secure',
   '✔ On Time Delivery',
@@ -42,15 +40,12 @@ const trustBadges = [
 
 export default function HeroSection() {
   const [current, setCurrent] = useState(0)
-  const [direction, setDirection] = useState(1)
 
   const goNext = useCallback(() => {
-    setDirection(1)
     setCurrent((c) => (c + 1) % slides.length)
   }, [])
 
   const goPrev = useCallback(() => {
-    setDirection(-1)
     setCurrent((c) => (c - 1 + slides.length) % slides.length)
   }, [])
 
@@ -65,16 +60,8 @@ export default function HeroSection() {
     <section className="w-full">
 
       {/* Hero Slider */}
-      <div className="relative w-full min-h-[100svh] overflow-hidden bg-[#0d0d2b]">
+      <div className="relative w-full h-screen overflow-hidden bg-[#0d0d2b]">
 
-        {/*
-          All slide images are mounted at once, stacked, and cross-faded with opacity.
-          This means every image is requested by the browser up front (so there's no
-          "first time this slide appears" pop-in), and next/image gives us:
-            - priority + fetchPriority="high" on the first slide for a fast LCP
-            - automatic preloading of the rest via the `priority` flag once mounted
-            - responsive/optimized image sizes instead of a raw full-res background
-        */}
         {slides.map((s, i) => (
           <div
             key={s.image}
@@ -84,17 +71,10 @@ export default function HeroSection() {
           >
             <Image
               src={s.image}
-              alt={s.heading1 + ' ' + s.heading2 + ' ' + s.heading3}
+              alt={`${s.heading1} ${s.heading2} ${s.heading3}`}
               fill
-              // All three slides are mounted at once (see comment above), so every
-              // one of them counts as "above the fold" from the browser's point of
-              // view — they all need to be eager, not just the first one, or the
-              // non-priority ones get lazy-loaded and can end up being the image
-              // that's on screen when LCP is measured (autoplay can advance the
-              // slide before the "priority" image's own load has been credited).
               priority={i === 0}
-              fetchPriority={i === 0 ? 'high' : 'auto'}
-              loading="eager"
+              loading={i === 0 ? 'eager' : 'lazy'}
               sizes="100vw"
               quality={75}
               className="object-cover object-center"
@@ -102,13 +82,12 @@ export default function HeroSection() {
           </div>
         ))}
 
-        {/* Strong gradient overlay — text won't disturb bg */}
+        {/* Overlays */}
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-black/20 z-[2]" />
-        {/* Extra bottom gradient for mobile */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent z-[2]" />
 
         {/* Content */}
-        <div className="relative z-20 max-w-7xl mx-auto px-6 md:px-12 lg:px-16 min-h-[100svh] flex flex-col justify-center pt-24 pb-24">
+        <div className="relative z-20 max-w-7xl mx-auto px-6 md:px-12 lg:px-16 h-full flex flex-col justify-center pt-24 pb-24">
           <AnimatePresence mode="wait">
             <motion.div
               key={current}
@@ -138,7 +117,7 @@ export default function HeroSection() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.5, delay: 0.2 }}
                   className="text-white text-4xl sm:text-5xl md:text-6xl lg:text-7xl block"
-                  style={{ textShadow: "2px 2px 12px rgba(0,0,0,0.8)" }}
+                  style={{ textShadow: '2px 2px 12px rgba(0,0,0,0.8)' }}
                 >
                   {slide.heading1}
                 </motion.span>
@@ -147,7 +126,7 @@ export default function HeroSection() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.5, delay: 0.3 }}
                   className="text-[#CC0000] text-4xl sm:text-5xl md:text-6xl lg:text-7xl block"
-                  style={{ textShadow: "2px 2px 12px rgba(0,0,0,0.9)" }}
+                  style={{ textShadow: '2px 2px 12px rgba(0,0,0,0.9)' }}
                 >
                   {slide.heading2}
                 </motion.span>
@@ -156,7 +135,7 @@ export default function HeroSection() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.5, delay: 0.4 }}
                   className="text-white text-4xl sm:text-5xl md:text-6xl lg:text-7xl block"
-                  style={{ textShadow: "2px 2px 12px rgba(0,0,0,0.8)" }}
+                  style={{ textShadow: '2px 2px 12px rgba(0,0,0,0.8)' }}
                 >
                   {slide.heading3}
                 </motion.span>
@@ -168,7 +147,7 @@ export default function HeroSection() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.5 }}
                 className="text-white/80 text-sm md:text-base max-w-sm md:max-w-md mb-6 md:mb-8 leading-relaxed"
-                style={{ textShadow: "1px 1px 6px rgba(0,0,0,0.8)" }}
+                style={{ textShadow: '1px 1px 6px rgba(0,0,0,0.8)' }}
               >
                 {slide.sub}
               </motion.p>
@@ -189,8 +168,8 @@ export default function HeroSection() {
                   <span className="absolute inset-0 bg-[#aa0000] translate-x-[-100%] group-hover:translate-x-0 transition-transform duration-300 ease-out" />
                 </Link>
 
-                <a
-                  href="tel:8248526556"
+                
+                <a  href="tel:8248526556"
                   className="border border-white/60 text-white font-bold uppercase tracking-widest text-xs md:text-sm px-6 md:px-8 py-3 md:py-4 flex items-center gap-2 hover:bg-white hover:text-[#1a237e] transition-all duration-300 backdrop-blur-sm"
                 >
                   <Phone size={14} />
@@ -214,7 +193,6 @@ export default function HeroSection() {
                   </span>
                 ))}
               </motion.div>
-
             </motion.div>
           </AnimatePresence>
         </div>
@@ -222,6 +200,7 @@ export default function HeroSection() {
         {/* Left Arrow */}
         <button
           onClick={goPrev}
+          aria-label="Previous slide"
           className="absolute left-3 md:left-6 top-1/2 -translate-y-1/2 z-30 w-9 h-9 md:w-11 md:h-11 rounded-full bg-black/20 border border-white/20 backdrop-blur-sm flex items-center justify-center text-white hover:bg-[#CC0000] hover:border-[#CC0000] transition-all duration-300"
         >
           <ChevronLeft size={18} />
@@ -230,6 +209,7 @@ export default function HeroSection() {
         {/* Right Arrow */}
         <button
           onClick={goNext}
+          aria-label="Next slide"
           className="absolute right-3 md:right-6 top-1/2 -translate-y-1/2 z-30 w-9 h-9 md:w-11 md:h-11 rounded-full bg-black/20 border border-white/20 backdrop-blur-sm flex items-center justify-center text-white hover:bg-[#CC0000] hover:border-[#CC0000] transition-all duration-300"
         >
           <ChevronRight size={18} />
@@ -240,10 +220,8 @@ export default function HeroSection() {
           {slides.map((_, i) => (
             <button
               key={i}
-              onClick={() => {
-                setDirection(i > current ? 1 : -1)
-                setCurrent(i)
-              }}
+              onClick={() => setCurrent(i)}
+              aria-label={`Go to slide ${i + 1}`}
               className={`transition-all duration-500 rounded-full ${
                 i === current
                   ? 'bg-[#CC0000] w-6 md:w-8 h-2'
@@ -253,7 +231,7 @@ export default function HeroSection() {
           ))}
         </div>
 
-        {/* Slide Counter — desktop only */}
+        {/* Slide Counter */}
         <div className="absolute bottom-6 md:bottom-8 right-6 md:right-8 z-30 hidden md:flex items-center gap-2">
           <span className="text-white font-bold text-lg">
             {String(current + 1).padStart(2, '0')}
@@ -268,21 +246,20 @@ export default function HeroSection() {
         <div className="absolute bottom-0 left-0 w-full h-[2px] bg-white/10 z-30">
           <motion.div
             key={current}
-            initial={{ width: "0%" }}
-            animate={{ width: "100%" }}
-            transition={{ duration: 5, ease: "linear" }}
+            initial={{ width: '0%' }}
+            animate={{ width: '100%' }}
+            transition={{ duration: 5, ease: 'linear' }}
             className="h-full bg-[#CC0000]"
           />
         </div>
-
       </div>
 
       {/* Scrolling Marquee */}
       <div className="bg-[#1a1a6e] py-2.5 overflow-hidden w-full border-t-2 border-[#CC0000]">
         <div className="marquee-track">
-          {[...Array(3)].map((_, i) => (
-            <span key={i} className="marquee-item">
-              🚚 Tamilnadu | Kerala | Karnataka | Andhra | All Vehicle Supplies &nbsp;&nbsp;&nbsp;
+          {[...Array(2)].map((_, i) => (
+            <span key={i} className="marquee-item" aria-hidden={i > 0}>
+              🚚 Tamilnadu &nbsp;|&nbsp; Kerala &nbsp;|&nbsp; Karnataka &nbsp;|&nbsp; Andhra &nbsp;|&nbsp; All Vehicle Supplies &nbsp;&nbsp;&nbsp;
               ⭐ Safe & Secure Transportation &nbsp;&nbsp;&nbsp;
               🕐 Open 24x7 &nbsp;&nbsp;&nbsp;
               📦 Packing & Moving Experts &nbsp;&nbsp;&nbsp;
@@ -312,10 +289,9 @@ export default function HeroSection() {
         }
         @keyframes marquee {
           0% { transform: translateX(0%); }
-          100% { transform: translateX(-33.33%); }
+          100% { transform: translateX(-50%); }
         }
       `}</style>
-
     </section>
   )
 }

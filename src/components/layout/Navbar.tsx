@@ -23,25 +23,19 @@ const navLinks = [
   { name: 'Contact', href: '/contact' },
 ]
 
-const shimmer = (w: number, h: number) => `
-<svg width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="g">
-      <stop stop-color="#f3f4f6" offset="20%" />
-      <stop stop-color="#ffffff" offset="50%" />
-      <stop stop-color="#f3f4f6" offset="70%" />
-    </linearGradient>
-  </defs>
-  <rect width="${w}" height="${h}" fill="#f3f4f6" />
-  <rect id="r" width="${w}" height="${h}" fill="url(#g)" />
-</svg>`
+const phoneNumbers = ['8248526556', '9787623468', '9176360162']
 
-const toBase64 = (str: string) =>
-  typeof window === 'undefined'
-    ? Buffer.from(str).toString('base64')
-    : window.btoa(str)
+// SSR-safe blur placeholder
+function getLogoBlurURL() {
+  const svg = `<svg width="80" height="80" xmlns="http://www.w3.org/2000/svg"><rect width="80" height="80" fill="#f3f4f6"/></svg>`
+  const encoded =
+    typeof Buffer !== 'undefined'
+      ? Buffer.from(svg).toString('base64')
+      : btoa(svg)
+  return `data:image/svg+xml;base64,${encoded}`
+}
 
-const logoBlurDataURL = `data:image/svg+xml;base64,${toBase64(shimmer(80, 80))}`
+const logoBlurDataURL = getLogoBlurURL()
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
@@ -91,6 +85,12 @@ export default function Navbar() {
     }
   }, [])
 
+  // Close mobile menu on route change
+  useEffect(() => {
+    setIsOpen(false)
+    setMobileServicesOpen(false)
+  }, [pathname])
+
   const handleMouseEnter = () => {
     if (dropdownTimeout.current) clearTimeout(dropdownTimeout.current)
     setDropdownOpen(true)
@@ -99,8 +99,6 @@ export default function Navbar() {
   const handleMouseLeave = () => {
     dropdownTimeout.current = setTimeout(() => setDropdownOpen(false), 150)
   }
-
-  const phoneNumbers = ['8248526556', '9787623468', '9176360162']
 
   return (
     <header ref={headerRef} className="fixed top-0 left-0 right-0 z-50 w-full">
@@ -115,7 +113,8 @@ export default function Navbar() {
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 sm:gap-3 md:gap-5 overflow-x-auto scrollbar-hide min-w-0">
             {phoneNumbers.map((num) => (
-              <a key={num}
+              
+              <a  key={num}
                 href={`tel:+91${num}`}
                 className="flex items-center gap-1 hover:text-[#CC0000] transition-colors duration-200 group shrink-0"
               >
@@ -132,13 +131,12 @@ export default function Navbar() {
             ))}
           </div>
 
-          <a href="mailto:palaniappan.sppl@gmail.com"
+          
+         <a   href="mailto:palaniappan.sppl@gmail.com"
             className="hidden sm:flex items-center gap-1 hover:text-[#CC0000] transition-colors duration-200 group shrink-0"
           >
             <Mail size={13} />
-            <span className="group-hover:underline">
-              palaniappan.sppl@gmail.com
-            </span>
+            <span className="group-hover:underline">palaniappan.sppl@gmail.com</span>
           </a>
         </div>
       </motion.div>
@@ -152,6 +150,7 @@ export default function Navbar() {
       >
         <div className="max-w-7xl mx-auto px-4 py-1.5 flex justify-between items-center">
 
+          {/* Logo */}
           <Link href="/" className="flex items-center gap-3 group">
             <motion.div
               whileHover={{ scale: 1.06 }}
@@ -179,6 +178,7 @@ export default function Navbar() {
             </div>
           </Link>
 
+          {/* Desktop Nav */}
           <div className="hidden md:flex items-center gap-1 lg:gap-2">
             {navLinks.map((link, i) => (
               <motion.div
@@ -221,6 +221,8 @@ export default function Navbar() {
                           exit={{ opacity: 0, y: 8 }}
                           transition={{ duration: 0.2, ease: 'easeOut' }}
                           className="absolute top-full left-0 mt-2 w-[260px] bg-white shadow-xl border border-gray-100 rounded-b-lg z-50 overflow-hidden"
+                          onMouseEnter={handleMouseEnter}
+                          onMouseLeave={handleMouseLeave}
                         >
                           <div className="h-[3px] w-full bg-[#CC0000]" />
                           <div className="py-1">
@@ -289,6 +291,7 @@ export default function Navbar() {
             </motion.div>
           </div>
 
+          {/* Mobile Menu Button */}
           <motion.button
             whileTap={{ scale: 0.85 }}
             className="md:hidden text-[#1a1a6e] p-1 rounded focus:outline-none"
@@ -321,6 +324,7 @@ export default function Navbar() {
           </motion.button>
         </div>
 
+        {/* Mobile Menu */}
         <AnimatePresence>
           {isOpen && (
             <motion.div
@@ -434,8 +438,9 @@ export default function Navbar() {
                   transition={{ delay: 0.5 }}
                   className="mt-4 pt-3 border-t border-gray-100 flex flex-col gap-2"
                 >
-                  {['8531991999', '8531091999', '9500036812'].map((num) => (
-                    <a key={num}
+                  {phoneNumbers.map((num) => (
+                    
+                    <a  key={num}
                       href={`tel:+91${num}`}
                       className="flex items-center gap-2 text-[#1a1a6e] text-sm font-medium hover:text-[#CC0000] transition-colors"
                     >
@@ -443,7 +448,8 @@ export default function Navbar() {
                       {`+91 ${num.replace(/(\d{5})(\d{5})/, '$1 $2')}`}
                     </a>
                   ))}
-                  <a href="mailto:palaniappan.sppl@gmail.com"
+                  
+                  <a  href="mailto:palaniappan.sppl@gmail.com"
                     className="flex items-center gap-2 text-[#1a1a6e] text-sm font-medium hover:text-[#CC0000] transition-colors mt-1"
                   >
                     <Mail size={14} />

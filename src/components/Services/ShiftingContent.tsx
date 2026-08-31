@@ -20,6 +20,8 @@ const otherServices = [
   { icon: <Truck size={18} />, title: 'Transportation', href: '/services/transportation' },
 ]
 
+const phoneNumbers = ['8248526556', '9787623468', '9176360162']
+
 export default function ShiftingContent() {
   return (
     <section className="py-16 bg-gray-50">
@@ -42,6 +44,7 @@ export default function ShiftingContent() {
                   src="/images/shifiting3.webp"
                   alt="Household Shifting"
                   fill
+                  sizes="(max-width: 768px) 50vw, 33vw"
                   className="object-cover hover:scale-105 transition-transform duration-500"
                 />
               </div>
@@ -50,6 +53,7 @@ export default function ShiftingContent() {
                   src="/images/shifiting4.webp"
                   alt="Office Shifting"
                   fill
+                  sizes="(max-width: 768px) 50vw, 33vw"
                   className="object-cover hover:scale-105 transition-transform duration-500"
                 />
               </div>
@@ -173,10 +177,10 @@ export default function ShiftingContent() {
               <p className="font-extrabold text-xl mb-1">Need Help?</p>
               <p className="text-white/80 text-sm mb-4">Call us anytime — we are available 24x7</p>
               <div className="flex flex-col gap-2">
-                {['8248526556', '9787623468', '9176360162'].map((num, i) => (
+                {phoneNumbers.map((num, i) => (
                   
-                <a    key={i}
-                    href={`tel:+91${num.replace(/\s/g, '')}`}
+                   <a key={i}
+                    href={`tel:+91${num}`}
                     className="flex items-center gap-2 bg-white/20 hover:bg-white/30 px-4 py-2.5 font-bold text-sm transition-all duration-200"
                   >
                     📞 +91 {num}
@@ -197,6 +201,7 @@ export default function ShiftingContent() {
                 src="/images/shifiting5.webp"
                 alt="Shifting Service"
                 fill
+                sizes="(max-width: 1024px) 100vw, 33vw"
                 className="object-cover hover:scale-105 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#1a1a6e]/80 to-transparent" />

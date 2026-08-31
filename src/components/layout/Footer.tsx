@@ -114,6 +114,7 @@ export default function Footer() {
                   src="/images/logo.webp"
                   alt="Aaditya Packers and Movers Logo"
                   fill
+                  sizes="80px"
                   className="object-contain"
                 />
               </motion.div>
@@ -324,7 +325,7 @@ export default function Footer() {
           >
             {'Developed by '}
             
-             <a href="https://orangemegasoftware.com"
+            <a  href="https://orangemegasoftware.com"
               target="_blank"
               rel="noopener noreferrer"
               className="text-white/60 font-semibold hover:text-[#cc0000] transition-colors duration-200"

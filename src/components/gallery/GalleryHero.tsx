@@ -17,7 +17,7 @@ export default function GalleryHero() {
       {/* Background Showcase Image */}
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: "url('/images/gallery-hero.jpg')" }}
+        style={{ backgroundImage: "url('/images/gallery-hero.webp')" }}
       />
 
       {/* Asymmetric Gradient Mask: Protects text readability without washing out the entire image */}

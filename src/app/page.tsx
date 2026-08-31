@@ -1,3 +1,4 @@
+import Preloader from '@/components/Preloader'
 import HeroSection from '@/components/HeroSection'
 import ServicesSection from '@/components/ServicesSection'
 import AboutSection from '@/components/AboutSection'
@@ -7,13 +8,14 @@ import Testimonials from "@/components/Testimonials"
 
 export default function Home() {
   return (
-    <main>
+    <>
+      <Preloader />
       <HeroSection />
       <ServicesSection />
       <AboutSection />
       <WhyChooseUs />
       <OurProcess />
       <Testimonials />
-    </main>
+    </>
   )
 }

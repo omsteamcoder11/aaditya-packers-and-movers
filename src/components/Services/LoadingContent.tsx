@@ -20,6 +20,8 @@ const otherServices = [
   { icon: <Home size={18} />, title: 'Household & Office Shifting', href: '/services/shifting' },
 ]
 
+const phoneNumbers = ['8248526556', '9787623468', '9176360162']
+
 export default function LoadingContent() {
   return (
     <section className="py-16 bg-gray-50">
@@ -42,6 +44,7 @@ export default function LoadingContent() {
                   src="/images/loading1.webp"
                   alt="Loading Service"
                   fill
+                  sizes="(max-width: 768px) 50vw, 33vw"
                   className="object-cover hover:scale-105 transition-transform duration-500"
                 />
               </div>
@@ -50,6 +53,7 @@ export default function LoadingContent() {
                   src="/images/loading3.webp"
                   alt="Unloading Service"
                   fill
+                  sizes="(max-width: 768px) 50vw, 33vw"
                   className="object-cover hover:scale-105 transition-transform duration-500"
                 />
               </div>
@@ -141,7 +145,6 @@ export default function LoadingContent() {
                 </p>
               </div>
               <div className="p-2">
-                {/* Active Service */}
                 <div className="flex items-center justify-between px-4 py-3 bg-[#cc0000] mb-1">
                   <span className="text-white font-bold text-sm">Loading & Unloading</span>
                   <ChevronRight size={16} className="text-white" />
@@ -174,10 +177,10 @@ export default function LoadingContent() {
               <p className="font-extrabold text-xl mb-1">Need Help?</p>
               <p className="text-white/80 text-sm mb-4">Call us anytime — we are available 24x7</p>
               <div className="flex flex-col gap-2">
-                {['8248526556', '9787623468', '9176360162'].map((num, i) => (
+                {phoneNumbers.map((num, i) => (
                   
-                <a    key={i}
-                    href={`tel:+91${num.replace(/\s/g, '')}`}
+                  <a  key={i}
+                    href={`tel:+91${num}`}
                     className="flex items-center gap-2 bg-white/20 hover:bg-white/30 px-4 py-2.5 font-bold text-sm transition-all duration-200"
                   >
                     📞 +91 {num}
@@ -198,6 +201,7 @@ export default function LoadingContent() {
                 src="/images/loading4.webp"
                 alt="Loading Service"
                 fill
+                sizes="(max-width: 1024px) 100vw, 33vw"
                 className="object-cover hover:scale-105 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#1a1a6e]/80 to-transparent" />

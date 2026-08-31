@@ -20,13 +20,15 @@ const otherServices = [
   { icon: <Home size={18} />, title: 'Household & Office Shifting', href: '/services/shifting' },
 ]
 
+const phoneNumbers = ['8248526556', '9787623468', '9176360162']
+
 export default function PackingContent() {
   return (
     <section className="py-16 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4">
         <div className="grid lg:grid-cols-3 gap-10 items-start">
 
-          {/* Left - Main Content (2/3 width) */}
+          {/* Left - Main Content */}
           <div className="lg:col-span-2 flex flex-col gap-8">
 
             {/* Image Grid */}
@@ -42,6 +44,7 @@ export default function PackingContent() {
                   src="/images/packing1.webp"
                   alt="Packing Service"
                   fill
+                  sizes="(max-width: 768px) 50vw, 33vw"
                   className="object-cover hover:scale-105 transition-transform duration-500"
                 />
               </div>
@@ -50,6 +53,7 @@ export default function PackingContent() {
                   src="/images/packing3.webp"
                   alt="Unpacking Service"
                   fill
+                  sizes="(max-width: 768px) 50vw, 33vw"
                   className="object-cover hover:scale-105 transition-transform duration-500"
                 />
               </div>
@@ -123,7 +127,7 @@ export default function PackingContent() {
 
           </div>
 
-          {/* Right - Sidebar (1/3 width) */}
+          {/* Right - Sidebar */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -141,12 +145,10 @@ export default function PackingContent() {
                 </p>
               </div>
               <div className="p-2">
-                {/* Active Service */}
                 <div className="flex items-center justify-between px-4 py-3 bg-[#cc0000] mb-1">
                   <span className="text-white font-bold text-sm">Packing & Unpacking</span>
                   <ChevronRight size={16} className="text-white" />
                 </div>
-                {/* Other Services */}
                 {otherServices.map((service, i) => (
                   <motion.div
                     key={i}
@@ -175,10 +177,10 @@ export default function PackingContent() {
               <p className="font-extrabold text-xl mb-1">Need Help?</p>
               <p className="text-white/80 text-sm mb-4">Call us anytime — we are available 24x7</p>
               <div className="flex flex-col gap-2">
-                {['8248526556', '9787623468', '9176360162'].map((num, i) => (
+                {phoneNumbers.map((num, i) => (
                   
                  <a   key={i}
-                    href={`tel:+91${num.replace(/\s/g, '')}`}
+                    href={`tel:+91${num}`}
                     className="flex items-center gap-2 bg-white/20 hover:bg-white/30 px-4 py-2.5 font-bold text-sm transition-all duration-200"
                   >
                     📞 +91 {num}
@@ -187,7 +189,7 @@ export default function PackingContent() {
               </div>
             </div>
 
-            {/* Quality Image */}
+            {/* Image */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -196,9 +198,10 @@ export default function PackingContent() {
               className="relative h-[200px] overflow-hidden shadow-lg"
             >
               <Image
-                src="/images/packing1.webp"
+                src="/images/packing2.webp"
                 alt="Quality Packing"
                 fill
+                sizes="(max-width: 1024px) 100vw, 33vw"
                 className="object-cover hover:scale-105 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#1a1a6e]/80 to-transparent" />

@@ -1,21 +1,22 @@
-import Preloader from '@/components/Preloader'
-import HeroSection from '@/components/HeroSection'
-import ServicesSection from '@/components/ServicesSection'
-import AboutSection from '@/components/AboutSection'
-import WhyChooseUs from '@/components/WhyChooseUs'
-import OurProcess from "@/components/OurProcess"
-import Testimonials from "@/components/Testimonials"
+import { Archivo } from 'next/font/google'
+import Hero from '@/components/home/Hero'
+import MoveStory from '@/components/home/MoveStory'
+import Reviews from '@/components/home/Reviews'
+import { About, CallUs, Reasons, Services } from '@/components/home/Sections'
+import s from '@/components/home/home.module.css'
+
+const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'] })
 
 export default function Home() {
   return (
-    <>
-      <Preloader />
-      <HeroSection />
-      <ServicesSection />
-      <AboutSection />
-      <WhyChooseUs />
-      <OurProcess />
-      <Testimonials />
-    </>
+    <div className={`${archivo.className} ${s.home}`}>
+      <Hero />
+      <MoveStory />
+      <Services />
+      <About />
+      <Reasons />
+      <Reviews />
+      <CallUs />
+    </div>
   )
 }

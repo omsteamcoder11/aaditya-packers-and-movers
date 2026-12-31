@@ -109,7 +109,7 @@ export default function ContactForm() {
   };
 
   return (
-    <section className="w-full bg-[#1a237e] py-12 md:py-20 px-4 relative overflow-hidden">
+    <section id="quote-form" style={{ scrollMarginTop: "var(--navbar-h)" }} className="w-full bg-[#1a237e] py-12 md:py-20 px-4 relative overflow-hidden">
 
       <div
         className="absolute inset-0 opacity-10"

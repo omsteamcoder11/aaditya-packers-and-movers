@@ -86,10 +86,12 @@ export default function Navbar() {
   }, [])
 
   // Close mobile menu on route change
-  useEffect(() => {
+  const [menuPath, setMenuPath] = useState(pathname)
+  if (menuPath !== pathname) {
+    setMenuPath(pathname)
     setIsOpen(false)
     setMobileServicesOpen(false)
-  }, [pathname])
+  }
 
   const handleMouseEnter = () => {
     if (dropdownTimeout.current) clearTimeout(dropdownTimeout.current)
@@ -105,7 +107,7 @@ export default function Navbar() {
 
       {/* Top Bar */}
       <motion.div
-        initial={{ y: -40, opacity: 0 }}
+        initial={false}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.5 }}
         className="bg-[#1a1a6e] text-white text-xs md:text-sm py-1 px-3 sm:px-4"
@@ -143,7 +145,7 @@ export default function Navbar() {
 
       {/* Main Navbar */}
       <motion.nav
-        initial={{ y: -60, opacity: 0 }}
+        initial={false}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.5, delay: 0.1 }}
         className={`bg-white transition-all duration-300 ${scrolled ? 'shadow-xl' : 'shadow-sm'}`}
@@ -183,7 +185,7 @@ export default function Navbar() {
             {navLinks.map((link, i) => (
               <motion.div
                 key={link.name}
-                initial={{ opacity: 0, y: -10 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.15 + i * 0.07 }}
                 className="relative"
@@ -192,7 +194,9 @@ export default function Navbar() {
               >
                 {link.hasDropdown ? (
                   <>
-                    <button
+                    <Link
+                      href={link.href}
+                      onClick={() => setDropdownOpen(false)}
                       className={`relative flex items-center gap-1 px-3 py-1.5 font-semibold text-sm lg:text-base transition-colors duration-200 group ${
                         activeLink.startsWith('/services')
                           ? 'text-[#CC0000]'
@@ -211,7 +215,7 @@ export default function Navbar() {
                           activeLink.startsWith('/services') ? 'w-full' : 'w-0 group-hover:w-full'
                         }`}
                       />
-                    </button>
+                    </Link>
 
                     <AnimatePresence>
                       {dropdownOpen && (
@@ -273,7 +277,7 @@ export default function Navbar() {
             ))}
 
             <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
+              initial={false}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.6 }}
             >

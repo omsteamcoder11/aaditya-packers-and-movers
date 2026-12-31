@@ -66,7 +66,7 @@ export default function CompanyStory() {
             <div className="h-[1px] w-10 md:w-14 bg-gray-300" />
           </div>
           <p className="text-gray-400 text-sm md:text-base max-w-2xl mx-auto">
-            From a small team with a big dream — to South India's most trusted moving company.
+            From a small team with a big dream — to South India&apos;s most trusted moving company.
           </p>
         </motion.div>
 
@@ -96,7 +96,7 @@ export default function CompanyStory() {
             </p>
 
             <p className="text-gray-600 text-sm md:text-base leading-relaxed">
-              Starting from Chennai, we have grown into one of South India's most
+              Starting from Chennai, we have grown into one of South India&apos;s most
               trusted moving companies, now operating across{" "}
               <span className="text-[#1a237e] font-semibold">
                 Tamil Nadu, Kerala, Karnataka & Andhra Pradesh
@@ -120,10 +120,10 @@ export default function CompanyStory() {
               className="border-l-4 border-[#CC0000] bg-gray-50 pl-5 py-4 pr-4"
             >
               <p className="text-[#1a237e] font-medium text-sm md:text-base italic leading-relaxed">
-                "We don't just move your belongings — we move your life with care."
+                &ldquo;We don&apos;t just move your belongings — we move your life with care.&rdquo;
               </p>
               <span className="text-gray-400 text-xs mt-2 block">
-                — Mr. Vignesh, Proprietor
+                — Aaditya Packers & Movers
               </span>
             </motion.div>
 

@@ -57,11 +57,12 @@ function YtIcon() {
   )
 }
 
+// Add the real profile URL to show an icon; icons without a URL stay hidden.
 const socialLinks = [
-  { Icon: FbIcon, href: '#', label: 'Facebook' },
-  { Icon: IgIcon, href: '#', label: 'Instagram' },
-  { Icon: YtIcon, href: '#', label: 'YouTube' },
-]
+  { Icon: FbIcon, href: '', label: 'Facebook' },
+  { Icon: IgIcon, href: '', label: 'Instagram' },
+  { Icon: YtIcon, href: '', label: 'YouTube' },
+].filter((s) => s.href)
 
 const containerVariants = {
   hidden: {},
@@ -268,7 +269,7 @@ export default function Footer() {
                   className="flex justify-between items-center text-xs border-b border-white/10 pb-1"
                 >
                   <span className="text-white/50">{b.name}</span>
-                  <span className="text-[#cc0000] font-semibold">{b.phone}</span>
+                  <a href={`tel:${b.phone.replace(/\s/g, '')}`} className="text-[#cc0000] font-semibold hover:underline">{b.phone}</a>
                 </motion.div>
               ))}
             </div>

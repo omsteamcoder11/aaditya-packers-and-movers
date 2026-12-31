@@ -201,7 +201,7 @@ export default function BranchesGrid() {
               Not Sure Which Branch to Visit?
             </h3>
             <p className="text-white/50 text-sm mb-7 max-w-sm mx-auto">
-              Call our main line and we'll direct you to the nearest branch.
+              Call our main line and we&apos;ll direct you to the nearest branch.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               {["8248526556", "9787623468", "9176360162"].map((num) => (

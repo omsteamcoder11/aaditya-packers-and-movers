@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowUpDown, CheckCircle2, ChevronRight, Home, Package, Truck } from 'lucide-react'
+import { ArrowUpDown, CheckCircle2, Home, Package, Truck } from 'lucide-react'
 import { PhoneButtons } from '@/components/ui/shared'
 
 const services = [
@@ -11,32 +11,6 @@ const services = [
 ]
 
 type Picture = { src: string; alt: string }
-
-export function ServiceHero({ image, title, accent, text, crumb }: { image: Picture; title: string; accent: string; text: string; crumb: string }) {
-  return (
-    <section>
-      <div className="relative isolate flex min-h-[340px] items-end overflow-hidden bg-[#2b2b2b] md:min-h-[480px]">
-        <Image src={image.src} alt={image.alt} fill preload sizes="100vw" className="-z-10 object-cover" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/90 via-black/55 to-black/10" />
-        <div className="wrap pb-8 pt-24 md:pb-12">
-          <h1 className="title-hero">
-            {title} <span className="text-[var(--red-on-dark)]">{accent}</span>
-          </h1>
-          <p className="mt-4 max-w-2xl text-balance text-base leading-relaxed text-white md:text-lg">{text}</p>
-        </div>
-      </div>
-      <nav aria-label="Breadcrumb" className="bg-[var(--navy)]">
-        <ol className="wrap flex flex-wrap items-center gap-x-2 text-[15px] text-white/85">
-          <li><Link href="/" className="flex min-h-11 items-center hover:text-white hover:underline">Home</Link></li>
-          <li aria-hidden="true"><ChevronRight size={16} className="text-[var(--red-on-dark)]" /></li>
-          <li><Link href="/services" className="flex min-h-11 items-center hover:text-white hover:underline">Services</Link></li>
-          <li aria-hidden="true"><ChevronRight size={16} className="text-[var(--red-on-dark)]" /></li>
-          <li aria-current="page" className="font-bold text-white">{crumb}</li>
-        </ol>
-      </nav>
-    </section>
-  )
-}
 
 export function ServiceContent(p: {
   href: string

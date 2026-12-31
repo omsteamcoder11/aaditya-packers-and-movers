@@ -1,13 +1,15 @@
-import { ServiceHero } from './ServiceLayout'
+import PageHero from '@/components/ui/PageHero'
 
 export default function PackingHero() {
   return (
-    <ServiceHero
-      image={{ src: "/images/packing-hero.webp", alt: "Packing and Unpacking Service" }}
+    <PageHero
+      image="/images/packing-hero.webp"
+      tag="Our Services"
       title="Packing &"
       accent="Unpacking"
       text="Professional packing solutions ensuring safe handling of your belongings at every step."
       crumb="Packing & Unpacking"
+      parent={{ name: "Services", href: "/services" }}
     />
   )
 }

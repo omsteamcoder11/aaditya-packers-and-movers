@@ -9,6 +9,8 @@ const milestones = [
   { year: '2024', label: '5000+ Customers', Icon: Rocket },
 ]
 
+const facts = ['Registered Since 2006', 'GST Certified', 'Open 24x7', '4 States Served']
+
 const red = 'font-bold text-[var(--red)]'
 const navy = 'font-bold text-[var(--navy)]'
 
@@ -45,6 +47,13 @@ export default function CompanyStory() {
               <p className="font-semibold">&ldquo;We don&apos;t just move your belongings — we move your life with care.&rdquo;</p>
               <footer className="mt-2 text-sm text-[var(--body-text)]">Aaditya Packers &amp; Movers</footer>
             </blockquote>
+            <ul className="grid grid-cols-2 gap-3">
+              {facts.map((f) => (
+                <li key={f} className="flex min-h-11 items-center justify-center rounded-lg border border-[var(--line)] px-2 text-center text-sm font-bold text-[var(--navy)]">
+                  {f}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 

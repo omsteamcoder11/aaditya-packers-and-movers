@@ -39,7 +39,7 @@ p, blockquote { text-wrap: pretty; }
 
   .title-hero,
   .title { font-weight: 800; font-stretch: 115%; letter-spacing: -0.02em; line-height: 1.08; }
-  .title-hero { color: #fff; font-size: clamp(34px, 5vw, 64px); }
+  .title-hero { color: #fff; font-size: clamp(32px, 4vw, 54px); }
   .title { color: var(--navy); font-size: clamp(28px, 3.4vw, 44px); }
 
   .tag {

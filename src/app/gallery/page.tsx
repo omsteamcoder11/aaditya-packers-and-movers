@@ -1,5 +1,6 @@
 import GalleryHero from "@/components/gallery/GalleryHero";
 import GalleryGrid from "@/components/gallery/GalleryGrid";
+import StatsCounter from "@/components/about/StatsCounter";
 
 export const metadata = {
   title: "Gallery | Aaditya Packers & Movers",
@@ -12,6 +13,7 @@ export default function GalleryPage() {
     <main>
       <GalleryHero />
       <GalleryGrid />
+      <StatsCounter />
     </main>
   );
 }

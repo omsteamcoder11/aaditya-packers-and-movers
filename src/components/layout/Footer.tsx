@@ -20,7 +20,7 @@ const services = [
   { name: 'Household & Office Shifting', href: '/services/shifting' },
 ]
 
-const phones = ['+91 8248526556', '+91 9787623468', '+91 9176360162']
+const phones = ['+91 82485 26556', '+91 97876 23468', '+91 91763 60162']
 
 function FbIcon() {
   return (
@@ -64,17 +64,16 @@ const containerVariants = {
 }
 
 const colVariants = {
-  hidden: { opacity: 0, y: 40 },
+  hidden: { y: 16 },
   visible: {
-    opacity: 1,
     y: 0,
     transition: { duration: 0.6, ease: 'easeOut' as const },
   },
 }
 
 const itemVariants = {
-  hidden: { opacity: 0, x: -10 },
-  visible: { opacity: 1, x: 0, transition: { duration: 0.3 } },
+  hidden: {},
+  visible: {},
 }
 
 export default function Footer() {
@@ -91,7 +90,7 @@ export default function Footer() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: '-80px' }}
-          className="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10"
+          className="max-w-7xl mx-auto px-4 py-12 md:py-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10"
         >
 
           {/* Col 1 — Brand */}
@@ -112,21 +111,21 @@ export default function Footer() {
                 />
               </motion.div>
               <div>
-                <p className="text-white font-extrabold text-base leading-tight tracking-wide group-hover:text-[#cc0000] transition-colors duration-200">
+                <p className="text-white font-extrabold text-base leading-tight tracking-wide group-hover:text-[#ff6b6b] transition-colors duration-200">
                   AADITYA PACKERS
                 </p>
-                <p className="text-[#cc0000] font-bold text-sm leading-tight tracking-wider">
+                <p className="text-[#ff6b6b] font-bold text-sm leading-tight tracking-wider">
                   {'& MOVERS'}
                 </p>
               </div>
             </Link>
 
-            <p className="text-white/60 text-sm leading-relaxed mb-6">
+            <p className="text-white/90 text-base leading-relaxed">
               {'Trusted packers and movers serving Tamil Nadu, Kerala, Karnataka & Andhra Pradesh. We make moving easy, safe, and on time.'}
             </p>
 
             {/* Social Icons */}
-            <div className="flex gap-3">
+            <div className="flex gap-3 empty:hidden">
               {socialLinks.map(({ Icon, href, label }, i) => (
                 <motion.a
                   key={i}
@@ -146,8 +145,7 @@ export default function Footer() {
 
           {/* Col 2 — Quick Links */}
           <motion.div variants={colVariants}>
-            <h4 className="text-white font-bold text-sm uppercase tracking-widest mb-5 flex items-center gap-2">
-              <span className="w-6 h-[2px] bg-[#cc0000] inline-block" />
+            <h4 className="text-white font-extrabold text-lg mb-3">
               Quick Links
             </h4>
             <motion.ul
@@ -155,17 +153,17 @@ export default function Footer() {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
-              className="space-y-2"
+              className="space-y-0"
             >
               {navLinks.map((link) => (
                 <motion.li key={link.name} variants={itemVariants}>
                   <Link
                     href={link.href}
-                    className="flex items-center gap-2 text-white/60 text-sm hover:text-[#cc0000] transition-colors duration-200 group"
+                    className="flex items-center gap-2 min-h-11 lg:min-h-8 text-white/90 text-base hover:text-[#ff6b6b] transition-colors duration-200 group"
                   >
                     <ChevronRight
                       size={14}
-                      className="text-[#cc0000] group-hover:translate-x-1 transition-transform duration-200"
+                      className="text-[#ff6b6b] group-hover:translate-x-1 transition-transform duration-200"
                     />
                     {link.name}
                   </Link>
@@ -176,8 +174,7 @@ export default function Footer() {
 
           {/* Col 3 — Services */}
           <motion.div variants={colVariants}>
-            <h4 className="text-white font-bold text-sm uppercase tracking-widest mb-5 flex items-center gap-2">
-              <span className="w-6 h-[2px] bg-[#cc0000] inline-block" />
+            <h4 className="text-white font-extrabold text-lg mb-3">
               Our Services
             </h4>
             <motion.ul
@@ -185,17 +182,17 @@ export default function Footer() {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
-              className="space-y-2"
+              className="space-y-0"
             >
               {services.map((s) => (
                 <motion.li key={s.name} variants={itemVariants}>
                   <Link
                     href={s.href}
-                    className="flex items-center gap-2 text-white/60 text-sm hover:text-[#cc0000] transition-colors duration-200 group"
+                    className="flex items-center gap-2 min-h-11 lg:min-h-8 text-white/90 text-base hover:text-[#ff6b6b] transition-colors duration-200 group"
                   >
                     <ChevronRight
                       size={14}
-                      className="text-[#cc0000] group-hover:translate-x-1 transition-transform duration-200"
+                      className="text-[#ff6b6b] group-hover:translate-x-1 transition-transform duration-200"
                     />
                     {s.name}
                   </Link>
@@ -206,32 +203,31 @@ export default function Footer() {
 
           {/* Col 4 — Contact */}
           <motion.div variants={colVariants}>
-            <h4 className="text-white font-bold text-sm uppercase tracking-widest mb-5 flex items-center gap-2">
-              <span className="w-6 h-[2px] bg-[#cc0000] inline-block" />
+            <h4 className="text-white font-extrabold text-lg mb-3">
               Contact Us
             </h4>
 
             <motion.div
               whileHover={{ x: 4 }}
               transition={{ duration: 0.2 }}
-              className="flex gap-3 mb-4"
+              className="flex gap-3 mb-2"
             >
-              <MapPin size={16} className="text-[#cc0000] mt-0.5 shrink-0" />
-              <p className="text-white/60 text-sm leading-relaxed">
-                No: 7/499, 10th Cross Street, 7th Block, Mogappair West, Chennai - 600037.
+              <MapPin size={16} className="text-[#ff6b6b] mt-0.5 shrink-0" />
+              <p className="text-white/90 text-base leading-relaxed">
+                No: 7/499, 10th Cross Street, 7th Block, Mogappair West, Chennai&nbsp;-&nbsp;600037.
               </p>
             </motion.div>
 
-            <div className="space-y-2 mb-4">
+            <div className="space-y-0">
               {phones.map((num) => (
                 <motion.a
                   key={num}
                   href={`tel:${num.replace(/\s/g, '')}`}
-                  whileHover={{ x: 4, color: '#cc0000' }}
+                  whileHover={{ x: 4, color: '#ff6b6b' }}
                   transition={{ duration: 0.2 }}
-                  className="flex items-center gap-3 text-white/60 text-sm transition-colors duration-200"
+                  className="flex items-center gap-3 min-h-11 lg:min-h-8 text-white/90 text-base transition-colors duration-200"
                 >
-                  <Phone size={14} className="text-[#cc0000] shrink-0" />
+                  <Phone size={16} className="text-[#ff6b6b] shrink-0" />
                   {num}
                 </motion.a>
               ))}
@@ -239,11 +235,11 @@ export default function Footer() {
 
             <motion.a
               href="mailto:palaniappan.sppl@gmail.com"
-              whileHover={{ x: 4, color: '#cc0000' }}
+              whileHover={{ x: 4, color: '#ff6b6b' }}
               transition={{ duration: 0.2 }}
-              className="flex items-center gap-3 text-white/60 text-sm transition-colors duration-200 mb-6 break-all"
+              className="flex items-center gap-3 min-h-11 lg:min-h-8 text-white/90 text-base transition-colors duration-200 break-all"
             >
-              <Mail size={14} className="text-[#cc0000] shrink-0" />
+              <Mail size={16} className="text-[#ff6b6b] shrink-0" />
               palaniappan.sppl@gmail.com
             </motion.a>
           </motion.div>
@@ -256,9 +252,9 @@ export default function Footer() {
 
       {/* Bottom Bar */}
       <div className="bg-[#111155]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-white/50 text-center sm:text-left">
+        <div className="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-3 text-sm text-white/90 text-center sm:text-left">
           <motion.p
-            initial={{ opacity: 0 }}
+            initial={false}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
@@ -269,20 +265,20 @@ export default function Footer() {
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
+            initial={false}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.4 }}
-            className="flex items-center gap-2 bg-[#cc0000] text-white text-xs font-bold px-4 py-1.5 uppercase tracking-widest whitespace-nowrap"
+            className="tag whitespace-nowrap"
           >
-            <Clock size={13} />
+            <Clock size={15} aria-hidden="true" />
             {'Open 24 x 7'}
           </motion.div>
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 pb-4 text-center text-[11px] text-white/40">
+        <div className="max-w-7xl mx-auto px-4 pb-4 text-center text-sm text-white/90">
           <motion.p
-            initial={{ opacity: 0 }}
+            initial={false}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.3 }}
@@ -292,7 +288,8 @@ export default function Footer() {
             <a  href="https://orangemegasoftware.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-white/60 font-semibold hover:text-[#cc0000] transition-colors duration-200"
+              title="orangemegasoftware.com"
+              className="inline-block py-2 font-bold text-white underline underline-offset-4 hover:text-[#ff6b6b] transition-colors duration-200"
             >
               OMS
             </a>

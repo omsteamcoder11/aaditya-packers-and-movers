@@ -2,26 +2,134 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
-  --navbar-h: 96px;
+  --foreground: #15162f;
+  --red: #cc0000;
+  --navy: #1a1a6e;
+  --red-on-dark: #ff6b6b;
+  --body-text: #4a4c68;
+  --line: #dfe1ee;
+  --tint: #f4f5fb;
+  /* Real header heights, so nothing jumps before the script measures it. */
+  --navbar-h: 112px;
+  color-scheme: light;
 }
+@media (min-width: 768px) { :root { --navbar-h: 120px; } }
+@media (min-width: 1024px) { :root { --navbar-h: 128px; } }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-archivo);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-archivo), Arial, Helvetica, sans-serif;
+}
+
+/* Avoid a single leftover word on the last line of headings and centred text. */
+h1, h2, h3, .text-center p { text-wrap: balance; }
+p, blockquote { text-wrap: pretty; }
+
+@layer components {
+  /* One container, so every section shares the header's left and right edges. */
+  .wrap { width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: 16px; }
+  .section { padding-block: clamp(56px, 7vw, 96px); }
+
+  .title-hero,
+  .title { font-weight: 800; font-stretch: 115%; letter-spacing: -0.02em; line-height: 1.08; }
+  .title-hero { color: #fff; font-size: clamp(34px, 5vw, 64px); }
+  .title { color: var(--navy); font-size: clamp(28px, 3.4vw, 44px); }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 34px;
+    padding: 0 16px;
+    border-radius: 8px;
+    background: var(--red);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  /* Buttons: the label (with its icon) always sits in the exact centre. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 24px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+    word-spacing: 0.1em;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
+  }
+  .btn svg { flex: none; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgb(21 22 47 / 0.2); }
+  .btn:active { transform: none; box-shadow: none; }
+  .btn:disabled { opacity: 0.7; pointer-events: none; }
+  .btn-red { background: var(--red); color: #fff; }
+  .btn-red:hover { background: var(--navy); }
+  .on-navy .btn-red:hover { background: #fff; color: var(--red); }
+  .btn-navy { background: var(--navy); color: #fff; }
+  .btn-navy:hover { background: var(--red); }
+  .btn-white { background: #fff; color: var(--red); }
+  .btn-white:hover { background: var(--navy); color: #fff; }
+  .btn-green { background: #0b7a4b; color: #fff; }
+  .btn-green:hover { background: #fff; color: #0b7a4b; }
+
+  .card {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fff;
+    transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+  }
+  .card-hover:hover { transform: translateY(-4px); border-color: var(--navy); box-shadow: 0 14px 30px rgb(26 26 110 / 0.13); }
+  .tile {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    background: #fdebeb;
+    color: var(--red);
+    transition: background-color 0.25s, color 0.25s;
+  }
+  .card-hover:hover .tile { background: var(--red); color: #fff; }
+
+  .field {
+    width: 100%;
+    height: 50px;
+    padding: 0 16px;
+    border: 1px solid #b9bcd3;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--foreground);
+    font-size: 16px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  textarea.field { height: auto; padding-block: 12px; resize: vertical; }
+  .field::placeholder { color: #6d6f8a; }
+  .field:hover { border-color: var(--navy); }
+  .field:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgb(26 26 110 / 0.18); }
+
+  a:focus-visible,
+  button:focus-visible { outline: 3px solid #f2b632; outline-offset: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .card, .tile { transition: none; }
+  .btn:hover, .card-hover:hover { transform: none; }
 }

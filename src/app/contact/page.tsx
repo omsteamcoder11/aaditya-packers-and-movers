@@ -4,9 +4,9 @@ import ContactForm from "@/components/contact/ContactForm";
 import ContactMap from "@/components/contact/ContactMap";
 
 export const metadata = {
-  title: "Contact Us | Star Packers & Movers",
+  title: "Contact Us | Aaditya Packers & Movers",
   description:
-    "Contact Star Packers & Movers for professional packing and moving services across Tamil Nadu, Kerala, Karnataka & Andhra Pradesh. Call us 24x7.",
+    "Contact Aaditya Packers & Movers for professional packing and moving services across Tamil Nadu, Kerala, Karnataka & Andhra Pradesh. Call us 24x7.",
 };
 
 export default function ContactPage() {

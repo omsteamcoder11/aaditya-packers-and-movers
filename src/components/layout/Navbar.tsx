@@ -4,14 +4,14 @@ import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import Image from 'next/image'
-import { Phone, Mail, Menu, X, ChevronRight, ChevronDown } from 'lucide-react'
+import { ArrowUpDown, ChevronDown, ChevronRight, Home, Mail, Menu, Package, Phone, Truck, X } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 
 const services = [
-  { icon: '📦', title: 'Packing & Unpacking', desc: 'High-quality packing materials for safe handling', href: '/services/packing' },
-  { icon: '🏗️', title: 'Loading & Unloading', desc: 'Trained professionals handle with utmost care', href: '/services/loading' },
-  { icon: '🚛', title: 'Transportation', desc: 'Timely and secure delivery across all locations', href: '/services/transportation' },
-  { icon: '🏠', title: 'Household & Office Shifting', desc: 'Both local and long-distance moving efficiently', href: '/services/shifting' },
+  { Icon: Package, title: 'Packing & Unpacking', desc: 'High-quality packing materials for safe handling', href: '/services/packing' },
+  { Icon: ArrowUpDown, title: 'Loading & Unloading', desc: 'Trained professionals handle with utmost care', href: '/services/loading' },
+  { Icon: Truck, title: 'Transportation', desc: 'Timely and secure delivery across all locations', href: '/services/transportation' },
+  { Icon: Home, title: 'Household & Office Shifting', desc: 'Both local and long-distance moving efficiently', href: '/services/shifting' },
 ]
 
 const navLinks = [
@@ -24,17 +24,6 @@ const navLinks = [
 
 const phoneNumbers = ['8248526556', '9787623468', '9176360162']
 
-// SSR-safe blur placeholder
-function getLogoBlurURL() {
-  const svg = `<svg width="80" height="80" xmlns="http://www.w3.org/2000/svg"><rect width="80" height="80" fill="#f3f4f6"/></svg>`
-  const encoded =
-    typeof Buffer !== 'undefined'
-      ? Buffer.from(svg).toString('base64')
-      : btoa(svg)
-  return `data:image/svg+xml;base64,${encoded}`
-}
-
-const logoBlurDataURL = getLogoBlurURL()
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
@@ -109,15 +98,15 @@ export default function Navbar() {
         initial={false}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.5 }}
-        className="bg-[#1a1a6e] text-white text-xs md:text-sm py-1 px-3 sm:px-4"
+        className="bg-[#1a1a6e] text-white text-xs md:text-sm"
       >
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 sm:gap-3 md:gap-5 overflow-x-auto scrollbar-hide min-w-0">
+        <div className="max-w-7xl mx-auto px-4 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5 sm:gap-3 md:gap-5 overflow-x-auto scrollbar-hide min-w-0">
             {phoneNumbers.map((num) => (
               
               <a  key={num}
                 href={`tel:+91${num}`}
-                className="flex items-center gap-1 hover:text-[#CC0000] transition-colors duration-200 group shrink-0"
+                className="flex items-center gap-1 min-h-9 hover:text-[#ff6b6b] transition-colors duration-200 group shrink-0"
               >
                 <motion.span
                   whileHover={{ rotate: [0, -15, 15, -10, 0] }}
@@ -125,8 +114,9 @@ export default function Navbar() {
                 >
                   <Phone size={12} className="md:w-[13px] md:h-[13px]" />
                 </motion.span>
-                <span className="group-hover:underline whitespace-nowrap text-[11px] sm:text-xs md:text-sm">
-                  {`+91 ${num.replace(/(\d{5})(\d{5})/, '$1 $2')}`}
+                <span className="group-hover:underline whitespace-nowrap text-xs md:text-sm">
+                  <span className="max-[389px]:hidden">+91 </span>
+                  {num.replace(/(\d{5})(\d{5})/, '$1 $2')}
                 </span>
               </a>
             ))}
@@ -134,7 +124,7 @@ export default function Navbar() {
 
           
          <a   href="mailto:palaniappan.sppl@gmail.com"
-            className="hidden sm:flex items-center gap-1 hover:text-[#CC0000] transition-colors duration-200 group shrink-0"
+            className="hidden sm:flex items-center gap-1 min-h-9 hover:text-[#ff6b6b] transition-colors duration-200 group shrink-0"
           >
             <Mail size={13} />
             <span className="group-hover:underline">palaniappan.sppl@gmail.com</span>
@@ -165,8 +155,6 @@ export default function Navbar() {
                 className="object-contain"
                 priority
                 sizes="(max-width: 768px) 64px, (max-width: 1024px) 72px, 80px"
-                placeholder="blur"
-                blurDataURL={logoBlurDataURL}
               />
             </motion.div>
             <div className="leading-tight">
@@ -180,7 +168,7 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Nav */}
-          <div className="hidden md:flex items-center gap-1 lg:gap-2">
+          <div className="hidden lg:flex items-center gap-1 lg:gap-2">
             {navLinks.map((link, i) => (
               <motion.div
                 key={link.name}
@@ -223,7 +211,7 @@ export default function Navbar() {
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: 8 }}
                           transition={{ duration: 0.2, ease: 'easeOut' }}
-                          className="absolute top-full left-0 mt-2 w-[260px] bg-white shadow-xl border border-gray-100 rounded-b-lg z-50 overflow-hidden"
+                          className="absolute top-full left-0 mt-2 w-72 bg-white shadow-xl border border-gray-100 rounded-b-lg z-50 overflow-hidden"
                           onMouseEnter={handleMouseEnter}
                           onMouseLeave={handleMouseLeave}
                         >
@@ -241,7 +229,7 @@ export default function Navbar() {
                                   onClick={() => setDropdownOpen(false)}
                                   className="flex items-center gap-3 px-4 py-3 text-sm text-[#1a1a6e] font-medium hover:bg-red-50 hover:text-[#CC0000] border-b border-gray-50 transition-colors duration-150 group last:border-0"
                                 >
-                                  <span className="text-base w-5 text-center">{service.icon}</span>
+                                  <service.Icon size={18} className="flex-none text-[#CC0000]" aria-hidden="true" />
                                   <span>{service.title}</span>
                                   <ChevronRight
                                     size={13}
@@ -282,14 +270,9 @@ export default function Navbar() {
             >
               <Link
                 href="/contact#quote-form"
-                className="ml-2 relative overflow-hidden bg-[#CC0000] text-white px-5 py-2 rounded font-bold text-sm lg:text-base group flex items-center gap-2 shadow-md hover:shadow-lg transition-shadow duration-200"
+                className="btn btn-red ml-2 !min-h-11 !px-5"
               >
-                <span className="relative z-10">Get a Quote</span>
-                <ChevronRight
-                  size={16}
-                  className="relative z-10 transition-transform duration-200 group-hover:translate-x-1"
-                />
-                <span className="absolute inset-0 bg-[#1a1a6e] translate-x-[-100%] group-hover:translate-x-0 transition-transform duration-300 ease-out" />
+                Get a Quote
               </Link>
             </motion.div>
           </div>
@@ -297,7 +280,7 @@ export default function Navbar() {
           {/* Mobile Menu Button */}
           <motion.button
             whileTap={{ scale: 0.85 }}
-            className="md:hidden text-[#1a1a6e] p-1 rounded focus:outline-none"
+            className="lg:hidden -mr-2.5 grid size-12 place-items-center rounded-lg text-[#1a1a6e]"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle menu"
           >
@@ -335,7 +318,7 @@ export default function Navbar() {
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.35, ease: 'easeInOut' }}
-              className="md:hidden bg-white border-t border-gray-100 overflow-hidden"
+              className="lg:hidden bg-white border-t border-gray-100 overflow-hidden"
             >
               <div className="px-4 py-4 flex flex-col gap-1">
                 {navLinks.map((link, i) => (
@@ -388,7 +371,7 @@ export default function Navbar() {
                                     }}
                                     className="flex items-center gap-3 px-4 py-3 border-b border-red-100 last:border-0 hover:bg-red-100 transition-colors group"
                                   >
-                                    <span className="text-xl">{service.icon}</span>
+                                    <service.Icon size={22} className="flex-none text-[#CC0000]" aria-hidden="true" />
                                     <div>
                                       <p className="font-semibold text-sm text-[#1a1a6e] group-hover:text-[#CC0000] transition-colors">
                                         {service.title}
@@ -428,10 +411,9 @@ export default function Navbar() {
                   <Link
                     href="/contact#quote-form"
                     onClick={() => setIsOpen(false)}
-                    className="flex items-center justify-center gap-2 bg-[#CC0000] text-white text-center px-4 py-3 rounded font-bold hover:bg-[#1a1a6e] transition-colors duration-300 shadow-md"
+                    className="btn btn-red w-full"
                   >
                     Get a Quote
-                    <ChevronRight size={16} />
                   </Link>
                 </motion.div>
 
@@ -439,13 +421,13 @@ export default function Navbar() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.5 }}
-                  className="mt-4 pt-3 border-t border-gray-100 flex flex-col gap-2"
+                  className="mt-4 pt-3 border-t border-gray-100 flex flex-col"
                 >
                   {phoneNumbers.map((num) => (
                     
                     <a  key={num}
                       href={`tel:+91${num}`}
-                      className="flex items-center gap-2 text-[#1a1a6e] text-sm font-medium hover:text-[#CC0000] transition-colors"
+                      className="flex min-h-11 items-center gap-3 px-2 text-[#1a1a6e] text-base font-semibold hover:text-[#CC0000] transition-colors"
                     >
                       <Phone size={14} />
                       {`+91 ${num.replace(/(\d{5})(\d{5})/, '$1 $2')}`}
@@ -453,7 +435,7 @@ export default function Navbar() {
                   ))}
                   
                   <a  href="mailto:palaniappan.sppl@gmail.com"
-                    className="flex items-center gap-2 text-[#1a1a6e] text-sm font-medium hover:text-[#CC0000] transition-colors mt-1"
+                    className="flex min-h-11 items-center gap-3 px-2 text-[#1a1a6e] text-base font-semibold hover:text-[#CC0000] transition-colors mt-1"
                   >
                     <Mail size={14} />
                     palaniappan.sppl@gmail.com

@@ -19,7 +19,6 @@ const navLinks = [
   { name: 'Services', href: '/services', hasDropdown: true },
   { name: 'About', href: '/about' },
   { name: 'Gallery', href: '/gallery' },
-  { name: 'Branches', href: '/branches' },
   { name: 'Contact', href: '/contact' },
 ]
 

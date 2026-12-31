@@ -10,7 +10,6 @@ const navLinks = [
   { name: 'Services', href: '/services' },
   { name: 'About', href: '/about' },
   { name: 'Gallery', href: '/gallery' },
-  { name: 'Branches', href: '/branches' },
   { name: 'Contact', href: '/contact' },
 ]
 
@@ -19,13 +18,6 @@ const services = [
   { name: 'Loading & Unloading', href: '/services/loading' },
   { name: 'Transportation', href: '/services/transportation' },
   { name: 'Household & Office Shifting', href: '/services/shifting' },
-]
-
-const branches = [
-  { name: 'Vanagaram (HQ)', phone: '+91 85319 91999' },
-  { name: 'Arumbakkam', phone: '+91 85319 91999' },
-  { name: 'Pallavaram', phone: '+91 85310 91999' },
-  { name: 'Koyambedu', phone: '+91 95000 36812' },
 ]
 
 const phones = ['+91 8248526556', '+91 9787623468', '+91 9176360162']
@@ -254,25 +246,6 @@ export default function Footer() {
               <Mail size={14} className="text-[#cc0000] shrink-0" />
               palaniappan.sppl@gmail.com
             </motion.a>
-
-            <h5 className="text-white/80 font-bold text-xs uppercase tracking-widest mb-3">
-              Our Branches
-            </h5>
-            <div className="space-y-2">
-              {branches.map((b, i) => (
-                <motion.div
-                  key={b.name}
-                  initial={{ opacity: 0, x: -10 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.08 }}
-                  className="flex justify-between items-center text-xs border-b border-white/10 pb-1"
-                >
-                  <span className="text-white/50">{b.name}</span>
-                  <a href={`tel:${b.phone.replace(/\s/g, '')}`} className="text-[#cc0000] font-semibold hover:underline">{b.phone}</a>
-                </motion.div>
-              ))}
-            </div>
           </motion.div>
 
         </motion.div>
@@ -305,16 +278,6 @@ export default function Footer() {
             <Clock size={13} />
             {'Open 24 x 7'}
           </motion.div>
-
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
-            {'Client Visit Available @ '}
-            <span className="text-white font-semibold">{'Vanagaram 24x7'}</span>
-          </motion.p>
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 pb-4 text-center text-[11px] text-white/40">

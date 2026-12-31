@@ -132,7 +132,7 @@ export default function ContactMap() {
                 🕐 Open 24x7
               </p>
               <p className="text-white/80 text-xs mt-1">
-                Client Visit Available @ Vanagaram
+                Client visits welcome at our main office
               </p>
             </div>
 

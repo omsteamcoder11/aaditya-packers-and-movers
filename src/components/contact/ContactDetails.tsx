@@ -35,7 +35,7 @@ const contactCards = [
   {
     icon: Clock,
     title: "Working Hours",
-    lines: ["Monday - Sunday", "Open 24 Hours", "Client Visit @ Vanagaram 24x7"],
+    lines: ["Monday - Sunday", "Open 24 Hours", "Client Visits Welcome 24x7"],
     action: "tel:+918248526556",
     actionLabel: "Book Now",
     bg: "#CC0000",

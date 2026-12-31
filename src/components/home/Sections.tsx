@@ -33,7 +33,7 @@ export function Services() {
 const stats = [
   ['15+', 'years of experience'],
   ['1000+', 'happy customers'],
-  ['4', 'branch offices'],
+  ['4', 'states served'],
   ['24x7', 'always open'],
 ]
 

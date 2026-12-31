@@ -1,13 +1,13 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Camera, CheckCircle2, Award, Building2, Clock } from "lucide-react";
+import { Camera, CheckCircle2, Award, MapPin, Clock } from "lucide-react";
 
 export default function GalleryHero() {
   const stats = [
     { value: "5000+", label: "Happy Customers", icon: CheckCircle2 },
     { value: "15+", label: "Years Experience", icon: Award },
-    { value: "4", label: "Branch Offices", icon: Building2 },
+    { value: "4", label: "States Served", icon: MapPin },
     { value: "24x7", label: "Always Available", icon: Clock },
   ];
 

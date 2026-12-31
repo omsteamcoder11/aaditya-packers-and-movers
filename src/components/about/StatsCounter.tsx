@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 const stats = [
   { label: "Years Experience", value: 15, suffix: "+", icon: "🏆" },
   { label: "Happy Customers", value: 5000, suffix: "+", icon: "😊" },
-  { label: "Branch Offices", value: 4, suffix: "", icon: "🏢" },
+  { label: "States Served", value: 4, suffix: "", icon: "🗺️" },
   { label: "Always Available", value: 24, suffix: "x7", icon: "📞" },
 ];
 

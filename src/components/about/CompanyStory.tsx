@@ -8,7 +8,7 @@ const milestones = [
   { year: "2006", label: "Company Founded", icon: "🏢" },
   { year: "2010", label: "Expanded to Kerala & Karnataka", icon: "🗺️" },
   { year: "2015", label: "Reached 1000+ Customers", icon: "🎉" },
-  { year: "2024", label: "4 Branches & 5000+ Customers", icon: "🚀" },
+  { year: "2024", label: "5000+ Customers", icon: "🚀" },
 ];
 
 function CountUp({ target, duration = 2 }: { target: number; duration?: number }) {
@@ -100,8 +100,7 @@ export default function CompanyStory() {
               trusted moving companies, now operating across{" "}
               <span className="text-[#1a237e] font-semibold">
                 Tamil Nadu, Kerala, Karnataka & Andhra Pradesh
-              </span>{" "}
-              with 4 branch offices.
+              </span>.
             </p>
 
             <p className="text-gray-600 text-sm md:text-base leading-relaxed">
@@ -132,7 +131,7 @@ export default function CompanyStory() {
               {[
                 { value: 15, suffix: "+", label: "Years" },
                 { value: 5000, suffix: "+", label: "Customers" },
-                { value: 4, suffix: "", label: "Branches" },
+                { value: 4, suffix: "", label: "States" },
               ].map((stat, i) => (
                 <motion.div
                   key={i}

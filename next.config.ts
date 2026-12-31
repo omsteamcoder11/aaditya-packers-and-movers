@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // The Branches page was removed; keep old links working.
+  async redirects() {
+    return [{ source: "/branches", destination: "/contact", permanent: true }];
+  },
   images: {
     formats: ["image/webp", "image/avif"],
     qualities: [75, 80, 100],

@@ -67,7 +67,7 @@ export default function AboutHero() {
             "Registered Since 2006",
             "GST Certified",
             "Open 24x7",
-            "4 Branch Offices",
+            "4 States Served",
           ].map((tag, index) => (
             <motion.span
               key={tag}
